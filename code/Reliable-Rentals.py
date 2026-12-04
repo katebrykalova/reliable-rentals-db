@@ -11,7 +11,7 @@ def print_table(table_name):
     cursor.execute(query)
 
     # Extract column names from cursor
-    column_names = [row[0] for row in cursor.description]
+    column_names = [row[0] for row in cursor.description]  
 
     # Fetch data and load into a pandas dataframe
     table_data = cursor.fetchall()
@@ -38,6 +38,8 @@ cursor.execute("DROP TABLE IF EXISTS Outlet")
 
 # Question 1
 
+print("Question 1")
+
 # Outlet Table 
 
 query = """
@@ -63,6 +65,7 @@ query = """
 """
 # Execute query, the result is stored in cursor
 cursor.execute(query)
+print_table("Outlet")
 
 # Staff Table 
 
@@ -99,6 +102,7 @@ query = """
 """
 # Execute query, the result is stored in cursor
 cursor.execute(query)
+print_table("Staff")
 
 # Vehicle Table 
 
@@ -126,6 +130,7 @@ query = """
 """
 # Execute query, the result is stored in cursor
 cursor.execute(query)
+print_table("Vehicle")
 
 # Client Table 
 
@@ -152,6 +157,7 @@ query = """
 """
 # Execute query, the result is stored in cursor
 cursor.execute(query)
+print_table("Client")
 
 # Hire Agreement Table 
 
@@ -181,10 +187,10 @@ query = """
 """
 # Execute query, the result is stored in cursor
 cursor.execute(query)
+print_table("HireAgreement")
 
 # Commit any changes to the database
 db_connect.commit()
 
 # Close the connection
 db_connect.close()
-
