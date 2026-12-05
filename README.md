@@ -59,10 +59,9 @@ them all from the repo root. The database file is not committed (see `.gitignore
 
 | Name | Contribution |
 |---|---|
-| _Name_ | _Part / question_ |
-| _Name_ | _Part / question_ |
-| _Name_ | _Part / question_ |
-| _Name_ | _Part / question_ |
+| Kate Brykalova | Part 3 Q1: schema |
+| Amey Malhotra | Part 3 Q2: sample data |
+| Fakhir Ahmed Aslam | Part 3 Q3: queries |
 
 ## Documentation
 
