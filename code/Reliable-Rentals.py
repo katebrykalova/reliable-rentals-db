@@ -49,15 +49,21 @@ query = """
             CHECK (outletNo GLOB 'O[0-9]*'
             AND outletNo NOT GLOB 'O*[^0-9]*'
             AND length(outletNo) <= 4),
-        street VARCHAR(50) NOT NULL,
-        city VARCHAR(30) NOT NULL,
-        postCode VARCHAR(10) NOT NULL,
+        street VARCHAR(50) NOT NULL
+            CONSTRAINT ValidOutletStreet
+            CHECK (length(street) <= 50),
+        city VARCHAR(30) NOT NULL
+            CONSTRAINT ValidOutletCity
+            CHECK (length(city) <= 30),
+        postCode VARCHAR(10) NOT NULL
+            CONSTRAINT ValidOutletPostCode
+            CHECK (length(postCode) <= 10),
         phoneNo VARCHAR(15) NOT NULL
             CONSTRAINT ValidPhoneNo
-            CHECK (phoneNo NOT GLOB '*[^0-9 +-]*'),
+            CHECK (phoneNo NOT GLOB '*[^0-9 +-]*' AND length(phoneNo) <= 15),
         faxNo VARCHAR(15) NOT NULL
             CONSTRAINT ValidFaxNo
-            CHECK (faxNo NOT GLOB '*[^0-9 +-]*'),
+            CHECK (faxNo NOT GLOB '*[^0-9 +-]*' AND length(faxNo) <= 15),
         PRIMARY KEY (outletNo),
         CONSTRAINT UniqueOutletPhone UNIQUE(phoneNo),
         CONSTRAINT UniqueOutletFax UNIQUE(faxNo)
@@ -76,22 +82,34 @@ query = """
             CHECK (staffNo GLOB 'S[0-9]*'
             AND staffNo NOT GLOB 'S*[^0-9]*'
             AND length(staffNo) <= 5),
-        fName VARCHAR(30) NOT NULL,
-        lName VARCHAR(30) NOT NULL,
-        street VARCHAR(50) NOT NULL,
-        city VARCHAR(30) NOT NULL,
-        postCode VARCHAR(10) NOT NULL,
+        fName VARCHAR(30) NOT NULL
+            CONSTRAINT ValidStaffFName
+            CHECK (length(fName) <= 30),
+        lName VARCHAR(30) NOT NULL
+            CONSTRAINT ValidStaffLName
+            CHECK (length(lName) <= 30),
+        street VARCHAR(50) NOT NULL
+            CONSTRAINT ValidStaffStreet
+            CHECK (length(street) <= 50),
+        city VARCHAR(30) NOT NULL
+            CONSTRAINT ValidStaffCity
+            CHECK (length(city) <= 30),
+        postCode VARCHAR(10) NOT NULL
+            CONSTRAINT ValidStaffPostCode
+            CHECK (length(postCode) <= 10),
         homePhoneNo VARCHAR(15) NOT NULL
             CONSTRAINT ValidHomePhoneNo
-            CHECK (homePhoneNo NOT GLOB '*[^0-9 +-]*'),
+            CHECK (homePhoneNo NOT GLOB '*[^0-9 +-]*' AND length(homePhoneNo) <= 15),
         dateOfBirth DATE NOT NULL,
-        sex CHAR(1) NOT NULL 
+        sex CHAR(1) NOT NULL
             CONSTRAINT ValidSex
             CHECK (sex IN ('M', 'F')),
         dateJoined DATE NOT NULL
             CONSTRAINT ValidDateJoined
             CHECK (dateJoined <= CURRENT_DATE),
-        jobTitle VARCHAR(30) NOT NULL, 
+        jobTitle VARCHAR(30) NOT NULL
+            CONSTRAINT ValidJobTitle
+            CHECK (length(jobTitle) <= 30),
         salary DECIMAL (9,2) NOT NULL
             CONSTRAINT ValidSalary
             CHECK (salary > 0 ),
@@ -108,9 +126,15 @@ print_table("Staff")
 
 query = """
     CREATE TABLE Vehicle (
-        regNumber VARCHAR(10) NOT NULL,
-        model VARCHAR(30) NOT NULL,
-        make VARCHAR(30) NOT NULL,
+        regNumber VARCHAR(10) NOT NULL
+            CONSTRAINT ValidRegNumber
+            CHECK (length(regNumber) <= 10),
+        model VARCHAR(30) NOT NULL
+            CONSTRAINT ValidModel
+            CHECK (length(model) <= 30),
+        make VARCHAR(30) NOT NULL
+            CONSTRAINT ValidMake
+            CHECK (length(make) <= 30),
         engineSize DECIMAL (3,1) NOT NULL
             CONSTRAINT ValidEngineSize
             CHECK (engineSize > 0 ),
@@ -140,17 +164,29 @@ query = """
             CONSTRAINT ValidClientNo
             CHECK (clientNo GLOB 'C[0-9]*'
             AND clientNo NOT GLOB 'C*[^0-9]*'
-            AND length(clientNo) <= 5), 
-        fName VARCHAR(30) NOT NULL,
-        lName VARCHAR(30) NOT NULL,
-        street VARCHAR(50) NOT NULL,
-        city VARCHAR(30) NOT NULL,
-        postCode VARCHAR(10) NOT NULL,
+            AND length(clientNo) <= 5),
+        fName VARCHAR(30) NOT NULL
+            CONSTRAINT ValidClientFName
+            CHECK (length(fName) <= 30),
+        lName VARCHAR(30) NOT NULL
+            CONSTRAINT ValidClientLName
+            CHECK (length(lName) <= 30),
+        street VARCHAR(50) NOT NULL
+            CONSTRAINT ValidClientStreet
+            CHECK (length(street) <= 50),
+        city VARCHAR(30) NOT NULL
+            CONSTRAINT ValidClientCity
+            CHECK (length(city) <= 30),
+        postCode VARCHAR(10) NOT NULL
+            CONSTRAINT ValidClientPostCode
+            CHECK (length(postCode) <= 10),
         phoneNo VARCHAR(15) NOT NULL
             CONSTRAINT ValidClientPhoneNo
-            CHECK (phoneNo NOT GLOB '*[^0-9 +-]*'),
+            CHECK (phoneNo NOT GLOB '*[^0-9 +-]*' AND length(phoneNo) <= 15),
         dateOfBirth DATE NOT NULL,
-        driverLicenseNumber VARCHAR(20) NOT NULL,
+        driverLicenseNumber VARCHAR(20) NOT NULL
+            CONSTRAINT ValidLicense
+            CHECK (length(driverLicenseNumber) <= 20),
         PRIMARY KEY (clientNo),
         CONSTRAINT UniqueLicense UNIQUE(driverLicenseNumber)
     )
