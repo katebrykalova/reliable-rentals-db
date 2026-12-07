@@ -1,0 +1,36 @@
+Transaction 1: Vehicles kept at outlets in Miami
+(3 rows)
+regNumber  make    model     dailyHireRate
+---------  ------  --------  -------------
+MIA-4821   Toyota  Camry     54.99        
+MIA-1033   Honda   CR-V      62.50        
+MIA-2290   Ford    Explorer  79.00        
+
+Transaction 2: Hire agreements signed by client C101
+(3 rows)
+hireNo  startDate   endDate     regNumber  make    model 
+------  ----------  ----------  ---------  ------  ------
+H5001   2026-09-01  2026-09-05  MIA-4821   Toyota  Camry 
+H5002   2026-10-02  2026-10-06  MIA-1033   Honda   CR-V  
+H5005   2026-11-20  2026-11-23  FLL-3107   Nissan  Altima
+
+Transaction 3: Complete hire agreement H5001
+(1 rows)
+clientNo  fName   lName     street        city         postCode  phoneNo          regNumber  model  make    startDate   endDate     mileageBefore  mileageAfter  totalMiles
+--------  ------  --------  ------------  -----------  --------  ---------------  ---------  -----  ------  ----------  ----------  -------------  ------------  ----------
+C101      Olivia  Martinez  540 Ocean Dr  Miami Beach  33139     +1 305-555-2101  MIA-4821   Camry  Toyota  2026-09-01  2026-09-05  21300          21742         442       
+
+Transaction 4: Staff at the outlet where vehicle MIA-4821 is kept
+(3 rows)
+fName  lName     jobTitle      homePhoneNo      outletPhoneNo  
+-----  --------  ------------  ---------------  ---------------
+Maria  Lopez     Manager       +1 305-555-1101  +1 305-555-0101
+James  Carter    Rental Agent  +1 305-555-1102  +1 305-555-0101
+Andre  Baptiste  Mechanic      +1 305-555-1103  +1 305-555-0101
+
+Transaction 5: Vehicles at outlet O3 available on 2026-12-20
+(2 rows)
+regNumber  make    model   capacity  dailyHireRate
+---------  ------  ------  --------  -------------
+FLL-3107   Nissan  Altima  5         49.99        
+FLL-3468   Kia     Soul    5         42.00        

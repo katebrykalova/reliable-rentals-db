@@ -28,12 +28,14 @@ reliable-rentals-db/
 ├── .gitignore
 ├── code/
 │   ├── Reliable-Rentals.py         # Part 3 Q1: creates the schema
-│   └── insert_data.py              # Part 3 Q2: inserts sample data, prints every table
+│   ├── insert_data.py              # Part 3 Q2: inserts sample data, prints every table
+│   └── queries.py                  # Part 3 Q3: the 5 user-transaction queries
 ├── docs/
 │   ├── Part1_Conceptual_Design.pdf
 │   └── Part2_Logical_Design.pdf
 └── output/
-    └── part3_q2_insert_output.txt  # output of insert_data.py
+    ├── part3_q2_insert_output.txt  # output of insert_data.py
+    └── part3_q3_queries_output.txt # output of queries.py
 ```
 
 ## How to run
@@ -44,7 +46,7 @@ From the repo root, in this order:
 rm -f reliable_rentals.db                 # start from an empty database
 python3 code/Reliable-Rentals.py          # creates the schema
 python3 code/insert_data.py               # inserts 37 sample tuples and prints every table
-# queries script (to be added)
+python3 code/queries.py                   # runs the 5 queries from Part 2, Q3
 ```
 
 All scripts use `reliable_rentals.db` in the folder you run them from, so run
