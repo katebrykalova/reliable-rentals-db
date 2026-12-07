@@ -1,0 +1,21 @@
+Question 1
+Outlet table:
+Empty DataFrame
+Columns: [outletNo, street, city, postCode, phoneNo, faxNo]
+Index: []
+Staff table:
+Empty DataFrame
+Columns: [staffNo, fName, lName, street, city, postCode, homePhoneNo, dateOfBirth, sex, dateJoined, jobTitle, salary, outletNo]
+Index: []
+Vehicle table:
+Empty DataFrame
+Columns: [regNumber, model, make, engineSize, capacity, currentMileage, dailyHireRate, outletNo]
+Index: []
+Client table:
+Empty DataFrame
+Columns: [clientNo, fName, lName, street, city, postCode, phoneNo, dateOfBirth, driverLicenseNumber]
+Index: []
+HireAgreement table:
+Empty DataFrame
+Columns: [hireNo, startDate, endDate, mileageBefore, mileageAfter, clientNo, regNumber]
+Index: []
