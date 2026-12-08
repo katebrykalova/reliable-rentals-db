@@ -32,8 +32,10 @@ reliable-rentals-db/
 │   └── queries.py                  # Part 3 Q3: the 5 user-transaction queries
 ├── docs/
 │   ├── Part1_Conceptual_Design.pdf
-│   └── Part2_Logical_Design.pdf
+│   ├── Part2_Logical_Design.pdf
+│   └── Part3_Implementation.pdf
 └── output/
+    ├── part3_q1_schema_output.txt  # output of Reliable-Rentals.py
     ├── part3_q2_insert_output.txt  # output of insert_data.py
     └── part3_q3_queries_output.txt # output of queries.py
 ```
@@ -68,4 +70,4 @@ them all from the repo root. The database file is not committed (see `.gitignore
 ## Documentation
 
 The full documentation (the reports for each part) is in [`docs/`](docs/).
-The Part 3 report will be added as `docs/Part3_Implementation.pdf`.
+The Part 3 report is in `docs/Part3_Implementation.pdf`.
